@@ -1,0 +1,78 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url(images/heavenly-guardian-of-the-celestial-battlefield-backiee-5K.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+html,
+body {
+  scroll-behavior: smooth;
+  scroll-padding: 100px;
+}
+
+.navbar {
+  width: 100vpw;
+  margin: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid lightgrey;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(100px);
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  text-align: center;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.navbar a {
+  display: block;
+  padding: 10px 16px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 20px;
+}
+
+.navbar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: lightgrey;
+}
+
+.logo {
+  padding-left: 20px;
+  color: white;
+}
+
+.box {
+  height: 700px;
+  width: 100vpw;
+  border: solid;
+  text-align: center;
+  color: black;
+  display: block;
+  padding: 10px 16px;
+  text-decoration: none;
+  border: 1px solid transparent; /* reserves space so hover doesn't shift layout */
+  border-radius: 20px;
+  border-color: lightgray;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  margin: 50px;
+}
+
+
