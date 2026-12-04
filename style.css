@@ -28,7 +28,9 @@ body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 8px 32px rgba(0,0,0,.25),  inset 0 1px 0 rgba(255, 255, 255, .4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
   position: sticky;
   top: 20px;
   z-index: 100;
@@ -66,7 +68,6 @@ body {
 .box {
   height: 700px;
   width: 100vpw;
-  border: solid;
   text-align: center;
   color: black;
   display: block;
@@ -77,12 +78,60 @@ body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 8px 32px rgba(0,0,0,.25),  inset 0 1px 0 rgba(255, 255, 255, .4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
   margin: 50px;
 }
 
-#Welcome,
-#members,
-#objectives {
+.card {
+  width: 600px;
+  height: 600px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 8px 32px rg ba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  flex: 1;
+  transition: 0.3s all ease;
+  display: flex;
+  flex-direction: column;
+ 
+}
+
+.container {
+  display: flex;
+  gap: 10px;
+}
+
+.card:hover {
+  flex: 10;
+}
+
+#profilePic {
+  height: 200px;
+  width: 200px;
+  object-fit: cover;
+  border-radius: 50%;
   padding: 10px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899, #f5930b);
+ margin-top: 100px;
+}
+.details {
+ 
+  opacity: 0;
+  text-align: center;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.4s ease 0.2s;
+  padding-top: 10px;
+}
+
+.card:hover .details {
+  max-height: 200px;
+  opacity: 1;
+  
 }
