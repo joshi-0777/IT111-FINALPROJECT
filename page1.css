@@ -1,19 +1,7 @@
 :root {
-  --dw-bg: #0b0a12;
-  --dw-text: #ebe9f5;
-  --dw-muted: #b4b2c6;
-  --dw-line: #2c2942;
-  --dw-accent: #b3a6f0;
-  --dw-accent-ink: #140d2e;
-  --dw-panel: #151226;
-  --dw-panel-hover: #1a1630;
-  --dw-ring: linear-gradient(45deg, #b3a6f0, #8076ae, #5b4bb5, #b3a6f0);
-
-  /* fluid type scale: min, preferred, max */
-  --fs-body: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
-  --fs-h1: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
-  --fs-h2: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  --fs-small: clamp(0.85rem, 0.8rem + 0.25vw, 1rem);
+  --panel: #151226;
+  --line: #2c2942;
+  --accent: #b3a6f0;
 }
 
 * {
@@ -22,69 +10,42 @@
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   scroll-behavior: smooth;
   scroll-padding: 100px;
 }
 
 body {
-  background: var(--dw-bg);
-  color: var(--dw-text);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: var(--fs-body);
-  line-height: 1.7;
+  background: #0b0a12;
+  color: #b4b2c6;
+  font: 17.6px/1.7 "Segoe UI", Arial, sans-serif;
 }
 
 h1,
-h2,
-h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.2;
-}
-
-h1 {
-  font-size: var(--fs-h1);
-}
-
 h2 {
-  font-size: var(--fs-h2);
+  font-family: Georgia, serif;
+  color: var(--accent);
 }
 
-a {
-  color: var(--dw-accent);
-}
-
-a:hover {
-  color: #fff;
-}
-
-a:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-
+/* Navbar */
 .navbar {
-  margin: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #424e55;
-  border-radius: 28px;
-  background: #060606;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   position: sticky;
   top: 20px;
   z-index: 100;
-  text-align: center;
-  padding: 10px;
+  margin: 20px;
+  padding: 10px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: #060606;
+  border: 1px solid #424e55;
+  border-radius: 28px;
 }
 
 .navbar ul {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
   list-style: none;
 }
 
@@ -93,122 +54,79 @@ a:focus-visible {
   padding: 10px 16px;
   color: #a9a9bb;
   text-decoration: none;
-  border: 1px solid transparent;
   border-radius: 25px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  transition: 0.3s ease;
 }
 
 .navbar a:hover {
   color: #fff;
-  background: #140d2ef6;
-  border-color: #8076aee3;
+  background: #140d2e;
 }
 
-.logo {
-  padding-left: 20px;
-  color: var(--dw-text);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: var(--fs-h2);
-}
 
-/* ---------- Boxes ---------- */
 .box {
   min-height: 700px;
-  margin: clamp(1rem, 4vw, 3rem);
-  padding: clamp(1.25rem, 3vw, 3rem);
+  margin: 3vw;
+  padding: 3vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  text-align: left; /* all text left-aligned by default */
-  color: var(--dw-text);
-  border: 1px solid var(--dw-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 28px;
-  background: var(--dw-panel);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
 }
-
-.box section {
-  width: 100%;
-}
-
 
 .box h1 {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
+  font-size: 70px;
 }
 
 .box h2 {
-  color: var(--dw-accent);
-  margin: 1.5rem 0 0.5rem;
+  margin: 24px 0 8px;
 }
 
-.box p {
-  max-width: none;
-  margin: 0 0 1rem;
-  color: var(--dw-muted);
+.box p,
+.box ul {
+  margin-bottom: 16px;
 }
 
-.objectives-list {
-  max-width: none;
-  margin: 0 0 1rem;
-  padding-left: 1.25rem;
+.box ul {
+  padding-left: 20px;
 }
 
-.objectives-list li {
-  margin-bottom: 0.4rem;
-  color: var(--dw-muted);
-}
 
-.objectives-list strong {
-  color: var(--dw-text);
-}
-
-/* ---------- Member cards ---------- */
 .container {
   display: flex;
   gap: 10px;
 }
 
 .card {
-  width: 600px;
-  height: 600px;
-  border: 1px solid var(--dw-line);
-  border-radius: 28px;
-  background: var(--dw-panel);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   flex: 1;
-  min-width: 0;
+  height: 600px;
   overflow: hidden;
-  transition: 0.3s all ease;
   display: flex;
   flex-direction: column;
-  color: var(--dw-text);
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  transition: 0.3s;
 }
 
 .card:hover {
   flex: 10;
-  background: var(--dw-panel-hover);
-  border-color: #8076ae;
-}
-
-.card a {
-  align-self: center;
+  border-color: var(--accent);
 }
 
 .profilePic {
-  display: block;
-  height: clamp(120px, 14vw, 200px);
-  width: clamp(120px, 14vw, 200px);
+  width: 180px;
+  height: 180px;
+  margin-top: 200px;
+  padding: 10px;
   object-fit: cover;
   border-radius: 50%;
-  padding: 10px;
-  background: var(--dw-ring);
-  border: 4px solid var(--dw-panel); /* gap between ring and photo */
-  margin-top: 200px;
-  transition: 0.4s ease;
-  flex-shrink: 0;
+  background: linear-gradient(45deg, #b3a6f0, #5b4bb5);
+  transition: 0.4s;
 }
 
 .card:hover .profilePic {
@@ -216,67 +134,37 @@ a:focus-visible {
 }
 
 .details {
-  opacity: 0;
-  text-align: center;
-  transition: opacity 0.4s ease 0.2s;
   margin-top: 10px;
-  padding: 0 1rem;
-  color: var(--dw-text);
-}
-
-.details h2 {
-  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
-  color: var(--dw-accent);
-  margin: 0;
-}
-
-.details p {
-  font-size: var(--fs-small);
-  color: var(--dw-muted);
-  margin: 0 auto;
+  text-align: center;
+  opacity: 0;
+  transition: 0.4s;
 }
 
 .card:hover .details {
   opacity: 1;
 }
 
-
 @media (max-width: 800px) {
-  .navbar {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .navbar ul {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .logo {
-    padding-left: 0;
-  }
-
-  .box {
-    min-height: auto;
-  }
-
   .container {
     flex-direction: column;
   }
 
   .card {
-    width: 100%;
     height: auto;
     padding-bottom: 20px;
   }
 
-  .profilePic,
-  .card:hover .profilePic {
-    margin-top: 20px;
+  .profilePic {
+    margin-top: 20px !important;
   }
 
   .details {
-    opacity: 1; 
+    opacity: 1;
   }
 }
 
+
+
+#objectives{
+  padding-left: 60px;
+}
