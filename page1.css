@@ -203,7 +203,7 @@ a:focus-visible {
   width: clamp(120px, 14vw, 200px);
   object-fit: cover;
   border-radius: 50%;
-  padding: 4px;
+  padding: 10px;
   background: var(--dw-ring);
   border: 4px solid var(--dw-panel); /* gap between ring and photo */
   margin-top: 200px;
