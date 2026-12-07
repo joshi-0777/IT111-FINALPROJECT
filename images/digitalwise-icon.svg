@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">digitalWise icon</title>
+  <desc id="desc">White lowercase d and w monogram with an orbital swoosh and pixel squares.</desc>
+  <g fill="#fff">
+    <!-- Pixel motif -->
+    <rect x="82" y="112" width="42" height="42" rx="7"/>
+    <rect x="132" y="76" width="50" height="50" rx="8"/>
+    <rect x="190" y="124" width="35" height="35" rx="6"/>
+    <rect x="139" y="139" width="38" height="38" rx="6"/>
+    <rect x="103" y="174" width="27" height="27" rx="5"/>
+
+    <!-- d monogram -->
+    <path fill-rule="evenodd" d="M222 166h52v178h-52v-20c-16 17-37 26-64 26-56 0-96-42-96-100s40-100 96-100c27 0 48 9 64 26v-10Zm-54 137c29 0 50-22 50-53s-21-53-50-53-50 22-50 53 21 53 50 53Z"/>
+
+    <!-- w monogram -->
+    <path d="M274 202h57l34 91 37-91h39l37 91 34-91h57l-69 170h-43l-36-88-36 88h-43z" transform="translate(-45 0)"/>
+  </g>
+  <!-- Orbit, intentionally drawn above and below the monogram -->
+  <path d="M62 360C106 424 225 432 347 370c95-48 148-125 123-180-21-46-87-60-160-39" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+  <path d="M80 378c80 41 205 9 297-68 52-44 79-91 78-126" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+</svg>

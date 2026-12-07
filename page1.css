@@ -30,7 +30,6 @@ h2 {
   color: var(--accent);
 }
 
-/* Navbar */
 .navbar {
   position: sticky;
   top: 20px;
@@ -194,7 +193,7 @@ h2 {
   content: attr(data-social);
   position: absolute;
   background-color: var(--accent-color);
-
+ 
   color: whitesmoke;
   text-decoration: none;
   padding: 0.5em 1em;
@@ -249,4 +248,21 @@ transform: translateY(-42px) rotate(0);
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: white;
+}
+
+#iconLogo {
+  width: 45px;
+  height: 45px;
+  fill: var(--accent);
 }
