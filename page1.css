@@ -41,7 +41,7 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-/* ---------- NAVBAR ---------- */
+
 .navbar {
   position: sticky;
   top: 20px;
@@ -193,7 +193,7 @@ main {
   opacity: 1;
 }
 
-/* ---------- SOCIAL ICONS ---------- */
+
 .socials {
   display: flex;
   gap: 20px;
@@ -268,11 +268,6 @@ main {
   opacity: 1;
 }
 
-/* =========================================================
-   RESPONSIVE  (tablet + mobile)
-   ========================================================= */
-
-/* ----- Tablet and below: 1024px ----- */
 @media (max-width: 1024px) {
   .navbar {
     margin: 16px;
@@ -445,7 +440,6 @@ main {
   }
 }
 
-/* ----- Touch screens: never rely on hover ----- */
 @media (hover: none) {
   .card .details,
   .card .socials {
@@ -459,3 +453,5 @@ main {
     display: none;
   }
 }
+
+
