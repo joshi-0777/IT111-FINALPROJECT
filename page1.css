@@ -26,7 +26,7 @@ body {
 
 h1,
 h2 {
-  font-family: Georgia, serif;
+  font-family:  'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--accent);
 }
 
@@ -35,7 +35,7 @@ h2 {
   top: 20px;
   z-index: 100;
   margin: 20px;
-  padding: 10px 30px;
+
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -43,12 +43,14 @@ h2 {
   background: #060606;
   border: 1px solid #424e55;
   border-radius: 28px;
+  
 }
 
 .navbar ul {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
+  padding-right: 50px;
 }
 
 .navbar a {
@@ -62,6 +64,8 @@ h2 {
 .navbar a:hover {
   color: #fff;
   background: #140d2e;
+  border: 1px solid #424e55;
+  
 }
 
 .box {
@@ -259,6 +263,8 @@ transform: translateY(-42px) rotate(0);
   font-weight: bold;
   white-space: nowrap;
   color: white;
+  padding-left: 50px;
+  padding-right: 50px;
 }
 
 #iconLogo {
