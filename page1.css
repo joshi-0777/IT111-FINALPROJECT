@@ -22,14 +22,20 @@ body {
     17.6px/1.7 "Segoe UI",
     Arial,
     sans-serif;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 
 h1,
 h2 {
-  font-family:  'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: var(--accent);
 }
 
+/* ---------- NAVBAR ---------- */
 .navbar {
   position: sticky;
   top: 20px;
@@ -43,7 +49,6 @@ h2 {
   background: #060606;
   border: 1px solid #424e55;
   border-radius: 28px;
-  
 }
 
 .navbar ul {
@@ -65,9 +70,27 @@ h2 {
   color: #fff;
   background: #140d2e;
   border: 1px solid #424e55;
-  
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+#iconLogo {
+  width: 45px;
+  height: 45px;
+  fill: var(--accent);
+}
+
+/* ---------- BOXES ---------- */
 .box {
   min-height: 700px;
   margin: 3vw;
@@ -83,7 +106,8 @@ h2 {
 .box h1 {
   text-align: center;
   margin-bottom: 24px;
-  font-size: 70px;
+  font-size: clamp(32px, 7vw, 70px);
+  overflow-wrap: anywhere;
 }
 
 .box h2 {
@@ -99,6 +123,11 @@ h2 {
   padding-left: 20px;
 }
 
+#objectives {
+  padding-left: 60px;
+}
+
+/* ---------- MEMBER CARDS ---------- */
 .container {
   display: flex;
   gap: 10px;
@@ -148,32 +177,20 @@ h2 {
   opacity: 1;
 }
 
-@media (max-width: 800px) {
-  .container {
-    flex-direction: column;
-  }
-
-  .card {
-    height: auto;
-    padding-bottom: 20px;
-  }
-
-  .profilePic {
-    margin-top: 20px !important;
-  }
-
-  .details {
-    opacity: 1;
-  }
-}
-
-#objectives {
-  padding-left: 60px;
-}
-
+/* ---------- SOCIAL ICONS ---------- */
 .socials {
   display: flex;
   gap: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: 0.4s ease;
+}
+
+.card:hover .socials {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .socials a {
@@ -197,7 +214,6 @@ h2 {
   content: attr(data-social);
   position: absolute;
   background-color: var(--accent-color);
- 
   color: whitesmoke;
   text-decoration: none;
   padding: 0.5em 1em;
@@ -205,70 +221,219 @@ h2 {
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
   transform: translateY(-30px) rotate(25deg);
   opacity: 0;
-  transition: 200ms cubic-bezier(.42,0,.44,1.68);
+  transition: 200ms cubic-bezier(0.42, 0, 0.44, 1.68);
 }
 
 .socials a:hover {
-
-  background-color:var(--accent-color) ;
- fill: white;
+  background-color: var(--accent-color);
+  fill: white;
 }
 
-.socials a::after{
-  content: '';
+.socials a::after {
+  content: "";
   position: absolute;
   height: 0;
   width: 0;
-border-left: 8px solid transparent;
-border-right: 8px solid transparent;
-border-top: 10px solid var(--accent-color);
-transform: translateY(-42px) rotate(0);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid var(--accent-color);
+  transform: translateY(-42px) rotate(0);
   opacity: 0;
-  transition: 200ms cubic-bezier(.42,0,.44,1.68);
-
+  transition: 200ms cubic-bezier(0.42, 0, 0.44, 1.68);
 }
 
-.socials a:hover::before{
+.socials a:hover::before {
   transform: translateY(-65px) rotate(0);
   opacity: 1;
 }
 
-.socials a :hover::after{
+.socials a:hover::after {
   transform: translateY(-42px) rotate(0);
   opacity: 1;
 }
 
-.socials {
-  display: flex;
-  gap: 20px;
-  opacity: 0;
-  transform: translateY(20px);
-  pointer-events: none;
-  transition: 0.4s ease;
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ----- Tablets (and small laptops): up to 1024px ----- */
+@media (max-width: 1024px) {
+  body {
+    font-size: 17px;
+  }
+
+  .navbar {
+    margin: 16px;
+    top: 12px;
+    border-radius: 24px;
+    justify-content: center;
+  }
+
+  .logo {
+    padding: 10px 24px;
+  }
+
+  .navbar ul {
+    justify-content: center;
+    padding: 0 16px 8px;
+  }
+
+  .box {
+    min-height: auto;
+    margin: 20px 16px;
+    padding: 32px 28px;
+  }
+
+  #objectives {
+    padding-left: 0;
+  }
+
+  /* Members: 2 x 2 grid, always expanded (hover isn't reliable on touch) */
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .card,
+  .card:hover {
+    flex: none;
+    height: auto;
+    padding: 28px 16px;
+  }
+
+  .profilePic,
+  .card:hover .profilePic {
+    margin-top: 0;
+    width: 160px;
+    height: 160px;
+  }
+
+  .details {
+    opacity: 1;
+    margin-bottom: 16px;
+  }
+
+  .socials {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Hover tooltips don't make sense without hover */
+  .socials a::before,
+  .socials a::after {
+    display: none;
+  }
 }
 
+/* ----- Phones: up to 600px ----- */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+  }
 
-.card:hover .socials {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  html {
+    scroll-padding: 140px;
+  }
+
+  .navbar {
+    margin: 10px;
+    top: 8px;
+    border-radius: 20px;
+  }
+
+  .logo {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 16px 0;
+    font-size: 20px;
+  }
+
+  #iconLogo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar ul {
+    width: 100%;
+    justify-content: space-around;
+    padding: 4px 8px 8px;
+  }
+
+  .navbar a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .box {
+    margin: 14px 10px;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .box h1 {
+    margin-bottom: 16px;
+  }
+
+  .box h2 {
+    font-size: 1.25rem;
+  }
+
+  /* Members: single column */
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .card:hover {
+    border-radius: 20px;
+  }
+
+  .profilePic,
+  .card:hover .profilePic {
+    width: 140px;
+    height: 140px;
+  }
+
+  .socials a {
+    width: 52px;
+    height: 52px;
+    padding: 0.8em;
+  }
+
+  .socials a svg {
+    height: 26px;
+  }
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--accent);
-  font-size: 24px;
-  font-weight: bold;
-  white-space: nowrap;
-  color: white;
-  padding-left: 50px;
-  padding-right: 50px;
+/* ----- Very small phones: up to 360px ----- */
+@media (max-width: 360px) {
+  .navbar a {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .box {
+    padding: 20px 14px;
+  }
 }
 
-#iconLogo {
-  width: 45px;
-  height: 45px;
-  fill: var(--accent);
+/* ----- Touch devices of any size: never rely on hover ----- */
+@media (hover: none) {
+  .card .details,
+  .card .socials {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .socials a::before,
+  .socials a::after {
+    display: none;
+  }
 }
