@@ -15,18 +15,15 @@ html {
   scroll-padding: 100px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   background: #0b0a12;
   color: #b4b2c6;
-  font:
-    17.6px/1.7 "Segoe UI",
-    Arial,
-    sans-serif;
+  font: 17.6px/1.7 "Segoe UI", Arial, sans-serif;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -61,6 +58,7 @@ h2 {
   flex-wrap: wrap;
   list-style: none;
   padding-right: 50px;
+  position: sticky;
 }
 
 .navbar a {
@@ -69,6 +67,7 @@ h2 {
   color: #a9a9bb;
   text-decoration: none;
   border-radius: 25px;
+  position: sticky;
 }
 
 .navbar a:hover {
@@ -95,7 +94,7 @@ h2 {
   fill: var(--accent);
 }
 
-/* ---------- BOXES ---------- */
+
 main {
   width: 100%;
 }
