@@ -35,7 +35,6 @@ h2 {
   color: var(--accent);
 }
 
-/* ---------- NAVBAR ---------- */
 .navbar {
   position: sticky;
   top: 20px;
@@ -127,7 +126,6 @@ h2 {
   padding-left: 60px;
 }
 
-/* ---------- MEMBER CARDS ---------- */
 .container {
   display: flex;
   gap: 10px;
@@ -177,7 +175,7 @@ h2 {
   opacity: 1;
 }
 
-/* ---------- SOCIAL ICONS ---------- */
+
 .socials {
   display: flex;
   gap: 20px;
@@ -252,11 +250,7 @@ h2 {
   opacity: 1;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
 
-/* ----- Tablets (and small laptops): up to 1024px ----- */
 @media (max-width: 1024px) {
   body {
     font-size: 17px;
@@ -288,7 +282,7 @@ h2 {
     padding-left: 0;
   }
 
-  /* Members: 2 x 2 grid, always expanded (hover isn't reliable on touch) */
+
   .container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -330,7 +324,7 @@ h2 {
   }
 }
 
-/* ----- Phones: up to 600px ----- */
+
 @media (max-width: 600px) {
   body {
     font-size: 16px;
@@ -384,7 +378,7 @@ h2 {
     font-size: 1.25rem;
   }
 
-  /* Members: single column */
+
   .container {
     grid-template-columns: 1fr;
   }
@@ -411,7 +405,7 @@ h2 {
   }
 }
 
-/* ----- Very small phones: up to 360px ----- */
+
 @media (max-width: 360px) {
   .navbar a {
     padding: 6px 8px;
@@ -423,7 +417,7 @@ h2 {
   }
 }
 
-/* ----- Touch devices of any size: never rely on hover ----- */
+
 @media (hover: none) {
   .card .details,
   .card .socials {
